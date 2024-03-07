@@ -1,32 +1,33 @@
 #include <iostream>
 #include <iomanip>      // std::setw
 #include <string>
+#include <string.h>
+
 using namespace std;
 
-void renderTable(int , char []);
+template <typename T> void renderTable(int , T);
 string getLinesTable(int,int);
 void renderLindes(int , int);
 
 int main(int argc, char const *argv[]){
-    int TamCelda = 12;
-    char Data [12] = "Columna";
+    // int TamCelda = 11;
+    char Data [45] = "123456789ABAAAAAAAAAAAAAAAAAA";
 
-    // TestTable(TamCelda, Data); 
-    renderTable(TamCelda, Data);  
- 
+    renderTable(strlen(Data), Data);      
     return 0;
 }
 
-void renderTable(int TamCelda, char Data []){
+template <typename T> void renderTable(int TamCelda, T Data){
     int filSize = 5;
     int columaSize = 10;
     
     for (int columna = 0; columna < columaSize; columna++){
         renderLindes(filSize,TamCelda); // Dibuja la parte de Arriba
-        cout << setw(TamCelda)  << " | "; // Dibuja el palo de la derecha
+        cout << setw(1)  << "|"; // Dibuja el palo de la derecha
 
         for (int fila = 0; fila < filSize; fila++){
-            cout << Data << "_"<< fila+1 <<"  "<< setw(1)  << "|  "; //Dibuja el palo del Medio
+            cout << setw(TamCelda)  <<  Data ;  // Dibuja la data
+            cout << setw(1)  << "| "; //Dibuja el palo de la izquierda
         };
 
         cout << "\n";
@@ -34,8 +35,8 @@ void renderTable(int TamCelda, char Data []){
     };  
 };
 
-void renderLindes(int colum, int TamCelda){
-    cout << setw(TamCelda*2);
+void renderLindes(int colum, int TamCelda){ // Renderiza las lineas
+    cout << setw(TamCelda);
     for (int i = 1; i <= colum; i++){
         cout << getLinesTable(TamCelda,i);
     };
@@ -47,9 +48,9 @@ string getLinesTable(int TamCelda, int numCelda){
     // numCelda *= TamCelda;
     int PscCelda = numCelda * TamCelda;
 
-    if (PscCelda % 2 != 0 || numCelda == 1) { // Van a dibujar el parte de arriba si es el primero o si no es par, para que no se repitan
+    if ( numCelda == 1) { // Van a dibujar el parte de arriba si es el primero o si no es par, para que no se repitan
         NewString += "+";
-    } else if (PscCelda % 2 == 0){
+    } else{
         NewString += "-";
     };
 
