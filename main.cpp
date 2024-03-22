@@ -2,28 +2,24 @@
 #include <iomanip>      // std::setw
 #include <string>
 #include <string.h>
+#include "utils.h"
 
 using namespace std;
 
-template <typename T> void renderTable(int , T);
-string getLinesTable(int,int);
-void renderLindes(int , int);
-
 int main(int argc, char const *argv[]){
-    // int TamCelda = 11;
     char Data [45] = "123456789ABAAAAAAAAAAAAAAAAAA";
+    int DatosInt [10] = {1,2,3,4,5,6,7,8,9,10};
 
-    renderTable(strlen(Data), Data);      
+    renderTable(strlen(Data), Data,7,10);      
+    renderTableArray(14,DatosInt,sizeof(DatosInt)/ sizeof(DatosInt[0]));
     return 0;
 }
 
-template <typename T> void renderTable(int TamCelda, T Data){
-    int filSize = 5;
-    int columaSize = 10;
-    
+template <typename T> void renderTable(int TamCelda, T Data, int filSize, int columaSize){  // Renderisa una array de [][]
+  
     for (int columna = 0; columna < columaSize; columna++){
-        renderLindes(filSize,TamCelda); // Dibuja la parte de Arriba
-        cout << setw(1)  << "|"; // Dibuja el palo de la derecha
+        renderLines(filSize,TamCelda); // Dibuja la parte de Arriba
+        cout << setw(1)  << "\t|"; // Dibuja el palo de la derecha
 
         for (int fila = 0; fila < filSize; fila++){
             cout << setw(TamCelda)  <<  Data ;  // Dibuja la data
@@ -31,25 +27,41 @@ template <typename T> void renderTable(int TamCelda, T Data){
         };
 
         cout << "\n";
-        renderLindes(filSize,TamCelda); // Dibuja los palos de abajo
+        renderLines(filSize,TamCelda); // Dibuja los palos de abajo
     };  
 };
 
-void renderLindes(int colum, int TamCelda){ // Renderiza las lineas
+
+template <typename T> void renderTableArray(int TamCelda, T Data[],int ArraySize){  // Renderisa una array de []
+    int filSize = 1;
+    int columaSize = ArraySize;
+
+    for (int columna = 0; columna < columaSize; columna++){
+
+        renderLines(filSize,TamCelda); // Dibuja la parte de Arriba
+        cout << setw(1)  << "\t|"; // Dibuja el palo de la derecha
+        cout << setw(TamCelda)  <<  Data[columna];  // Dibuja la data
+        cout << setw(1)  << "| "; //Dibuja el palo de la izquierda
+        cout << "\n";
+        renderLines(filSize,TamCelda); // Dibuja los palos de abajo
+
+    };  
+};
+
+
+void renderLines(int colum, int TamCelda){ // Renderiza las lineas
     cout << setw(TamCelda);
     for (int i = 1; i <= colum; i++){
         cout << getLinesTable(TamCelda,i);
     };
-    cout << endl;
+    cout << "\n";
 };
 
 string getLinesTable(int TamCelda, int numCelda){
     string NewString = "";
-    // numCelda *= TamCelda;
-    int PscCelda = numCelda * TamCelda;
 
     if ( numCelda == 1) { // Van a dibujar el parte de arriba si es el primero o si no es par, para que no se repitan
-        NewString += "+";
+        NewString += "\t+";
     } else{
         NewString += "-";
     };
