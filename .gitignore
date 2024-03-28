@@ -1,3 +1,4 @@
 *exe
-lib
+*.o
+lib_old
 .vscode
