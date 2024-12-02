@@ -12,13 +12,13 @@ prog: all
 # %.o: %.cpp %.h Para hacer los .o agarra todos los .cpp 
 #	$(CXX) $(CFLAGS) -c $^	
 
-all: main.o linesrender.o
-	$(CXX) $(CFLAGS) $^ -o $(OName) && $(OName)
+all: main.o renderlines.o
+	$(CXX) $(CFLAGS) $^ -o $(OName)
 
-main.o: main.cpp utils.h 
+main.o: main.cpp
 	$(CXX) -c $^
 
-linesrender.o: linesrender.cpp utils.h 
+renderlines.o: renderLines.cpp utils.h 
 	$(CXX) -c $^
 
 clear:
