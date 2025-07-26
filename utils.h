@@ -2,6 +2,10 @@
 #define UTILS_H
 
 
+#define SC "+"  //String Courner
+#define ST "-"  //String Top
+#define SS "|"  //String Side
+
 #include <iostream>
 #include <iomanip> // Para el std::setw
 #include <string>

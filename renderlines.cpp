@@ -14,15 +14,16 @@ string getLinesTable(int TamCelda, int numCelda){
     string NewString = "";
 
     if ( numCelda == 1) { // Van a dibujar el parte de arriba si es el primero o si no es par, para que no se repitan
-        NewString += "\t+";
+        NewString += "\t";
+        NewString += SC;
     } else{
-        NewString += "-";
+        NewString += ST;
     };
 
     for (int i = 0; i < TamCelda; i++){ // Rellena toda la parte faltante
-        NewString += "-";
+        NewString += ST;
     };
 
-    NewString += "+"; // Lo completa
+    NewString += SC; // Lo completa
     return NewString;
 };

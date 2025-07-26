@@ -6,11 +6,11 @@ template <typename T> void renderTable(int TamCelda, T Data, int filSize, int co
   
     for (int columna = 0; columna < columaSize; columna++){
         renderLines(filSize,TamCelda); // Dibuja la parte de Arriba
-        cout << setw(1)  << "\t|"; // Dibuja el palo de la derecha
+        cout << setw(1)  << "\t"<< SS; // Dibuja el palo de la derecha
 
         for (int fila = 0; fila < filSize; fila++){
             cout << setw(TamCelda)  <<  Data ;  // Dibuja la data
-            cout << setw(1)  << "| "; //Dibuja el palo de la izquierda
+            cout << setw(1)  << SS <<" "; //Dibuja el palo de la izquierda
         };
 
         cout << "\n";
