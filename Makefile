@@ -12,14 +12,17 @@ prog: all
 # %.o: %.cpp %.h Para hacer los .o agarra todos los .cpp 
 #	$(CXX) $(CFLAGS) -c $^	
 
-all: main.o renderlines.o
+all: main.o lib_renderlines.lib
 	$(CXX) $(CFLAGS) $^ -o $(OName)
 
 main.o: main.cpp
-	$(CXX) -c $^
+	$(CXX) -c $^ -o $@
+
+lib_renderlines.lib: renderlines.o
+	ar rcs $@ $^
 
 renderlines.o: renderLines.cpp utils.h 
 	$(CXX) -c $^
 
 clear:
-	rm -f *o *h.gch 
+	rm -f *o *h.gch *.lib *.exe

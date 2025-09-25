@@ -3,3 +3,4 @@
 lib_old
 .vscode
 *.h.gch
+*lib
